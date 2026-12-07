@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rampurhat J. N. Academy - School App</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #103766;
+      --navy-dark: #0a2547;
+      --gold: #FACC15;
+      --green-bg: #15803D;
+      --green-text: #4ADE80;
+      --tile-bg: #F3F4F6;
+      --tile-hover: #E5E7EB;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --white: #FFFFFF;
+      --danger: #DC2626;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #E5E7EB;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 20px 12px;
+      }
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        min-height: 830px;
+        border-radius: 28px;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+        border: 1px solid #D1D5DB;
+      }
+    }
+
+    /* Sticky Top Navigation Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn.gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .top-bar-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-bar-sub {
+      font-size: 10px;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Main Scrollable Area */
+    .main-content {
+      flex: 1;
+      padding: 14px 16px 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Role Status Strip */
+    .role-bar {
+      background-color: var(--tile-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .role-bar.admin-mode {
+      background-color: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    .role-bar.teacher-mode {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .role-bar.student-mode {
+      background-color: #EFF6FF;
+      border-color: #BFDBFE;
+    }
+
+    .role-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E5E7EB;
+      color: #374151;
+    }
+
+    .role-badge.navy {
+      background: var(--navy);
+      color: var(--gold);
+    }
+
+    .role-badge.green {
+      background: var(--green-bg);
+      color: var(--white);
+    }
+
+    .role-name-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .role-subtext {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .role-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .class-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding-top: 6px;
+      border-top: 1px solid #A7F3D0;
+      font-size: 10px;
+    }
+
+    .class-chip {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid #A7F3D0;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Deep Navy Main Profile Header Card */
+    .academy-card {
+      background-color: var(--navy);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 20px rgba(16, 55, 102, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .academy-title {
+      color: var(--white);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .academy-subtitle {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .academy-tagline {
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 7px;
+    }
+
+    .estd-wrap {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .estd-badge {
+      display: inline-block;
+      background-color: var(--green-bg);
+      color: var(--green-text);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* 3x3 Module Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .module-tile {
+      background-color: var(--tile-bg);
+      border: 1px solid #EBECEF;
+      border-radius: 16px;
+      padding: 17px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .module-tile:hover {
+      background-color: var(--tile-hover);
+    }
+
+    .module-tile:active {
+      transform: scale(0.96);
+    }
+
+    .module-tile svg {
+      width: 24px;
+      height: 24px;
+      color: #111827;
+      stroke-width: 1.9;
+    }
+
+    .module-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-green {
+      background-color: var(--green-bg);
+      color: var(--white);
+    }
+
+    .btn-light {
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid #D1D5DB;
+    }
+
+    .btn-danger-outline {
+      background-color: var(--white);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 12.5px;
+    }
+
+    /* Cards & Layout Utilities */
+    .card {
+      background-color: var(--tile-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .card-white {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .notice-banner {
+      background-color: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .notice-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background-color: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-pill {
+      border: none;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background-color: var(--tile-bg);
+      color: #4B5563;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid #D1D5DB;
+      font-size: 12.5px;
+      font-family: inherit;
+      background-color: var(--white);
+      color: var(--text-main);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-navy { background: var(--navy); color: var(--white); }
+    .badge-gold { background: var(--navy); color: var(--gold); }
+    .badge-green { background: #DCFCE7; color: #166534; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-gray { background: #E5E7EB; color: #374151; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.97);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background-color: #EFF6FF;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (min-width: 640px) {
+      .modal-card {
+        border-radius: 24px;
+      }
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: #F9FAFB;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      background: #E5E7EB;
+      color: #374151;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: 92%;
+      max-width: 390px;
+      background: #111827;
+      color: var(--white);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast-box.hidden {
+      display: none;
+    }
+
+    .toast-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #34D399;
+      flex-shrink: 0;
+    }
+
+    .toast-dot.error {
+      background: #F87171;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--tile-bg);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4B5563;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .progress-track {
+      width: 76px;
+      height: 7px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+    }
+
+    .gallery-banner {
+      height: 108px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      padding: 8px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gallery-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-banner-overlay {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .preset-swatch {
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .preset-swatch.selected {
+      border-color: #111827;
+      box-shadow: 0 0 0 2px #FACC15;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: #9CA3AF;
+      padding-top: 2px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-marksheet, #printable-marksheet * {
+        visibility: visible;
+      }
+      #printable-marksheet {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Control Bar (Always visible so Main Profile & Login are 1 tap away) -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button type="button" id="btn-main-profile" class="pill-btn gold">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span id="btn-main-profile-label">Main Profile</span>
+        </button>
+        <button type="button" id="btn-top-login" class="pill-btn">Switch Role</button>
+      </div>
+      <div>
+        <div id="top-bar-title" class="top-bar-title">Main Profile</div>
+        <div id="top-bar-role" class="top-bar-sub">Public View</div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Console (Pre-rendered so it is NEVER blank) -->
+    <main id="main-content" class="main-content">
+      <div class="academy-card">
+        <h1 class="academy-title">RAMPURHAT J. N.<br />ACADEMY</h1>
+        <div class="academy-subtitle">SCHOOL APP</div>
+        <div class="academy-tagline">Knowledge is Power</div>
+        <div class="estd-wrap">
+          <span class="estd-badge">ESTD. 2021</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="toast-box hidden">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="toast-dot" class="toast-dot"></span>
+        <span id="toast-message">Updated</span>
+      </div>
+      <button type="button" id="btn-close-toast" style="background:none;border:none;color:#9CA3AF;font-weight:700;cursor:pointer;">✕</button>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title" class="modal-title">Title</h3>
+          <button type="button" id="btn-close-modal" class="modal-close">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-nav="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <span>Profile</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span>Notice</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="attendance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+        <span>Attend</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span>Results</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Contact</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'rjna_school_console_v7';
+      const AUTH_KEY = 'rjna_school_auth_v7';
+      const ALL_CLASSES = ['Class V', 'Class VI', 'Class VII', 'Class VIII', 'Class IX', 'Class X'];
+
+      const TILE_ICONS = {
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+        notice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+        students: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        attendance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>',
+        study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        results: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+        fees: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
+        gallery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+        contact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+      };
+
+      const defaultState = {
+        teachers: [
+          {
+            id: 'T01',
+            name: 'Ananya Sen',
+            subject: 'English & Bengali',
+            assignedClasses: ['Class V', 'Class VI'],
+            pin: '1234'
+          },
+          {
+            id: 'T02',
+            name: 'Subrata Das',
+            subject: 'Mathematics & Science',
+            assignedClasses: ['Class VII', 'Class VIII'],
+            pin: '1234'
+          }
+        ],
+        notices: [
+          {
+            id: 1,
+            title: 'Annual Sports & Cultural Meet 2026',
+            category: 'Event',
+            priority: 'Important',
+            date: '05 Dec 2026',
+            body: 'Annual Sports Meet will be held on 18th December 2026 at the Rampurhat Academy Ground. All students from Class V to X must report in house uniform at 9:00 AM.'
+          },
+          {
+            id: 2,
+            title: 'Final Term Examination Routine Published',
+            category: 'Academic',
+            priority: 'Urgent',
+            date: '02 Dec 2026',
+            body: 'Final Term Examinations for Classes V to X commence from 22nd December 2026 at 10:30 AM. Admit cards will be issued on 16th December.'
+          },
+          {
+            id: 3,
+            title: 'Winter Uniform & Assembly Schedule',
+            category: 'General',
+            priority: 'Normal',
+            date: '28 Nov 2026',
+            body: 'Navy blue sweaters/blazers are mandatory for all students. Morning assembly starts at 9:45 AM.'
+          }
+        ],
+        students: [
+          { id: 'RJA202601', pin: '1234', name: 'Aarav Mondal', class: 'Class V', roll: 1, guardian: 'Subrata Mondal', phone: '+91 98321 44011', blood: 'O+' },
+          { id: 'RJA202602', pin: '1234', name: 'Diya Chatterjee', class: 'Class V', roll: 2, guardian: 'Debashis Chatterjee', phone: '+91 97320 88214', blood: 'A+' },
+          { id: 'RJA202603', pin: '1234', name: 'Rohan Das', class: 'Class VI', roll: 1, guardian: 'Tapas Das', phone: '+91 94341 67290', blood: 'B+' },
+          { id: 'RJA202604', pin: '1234', name: 'Riya Ghosh', class: 'Class VI', roll: 2, guardian: 'Asit Ghosh', phone: '+91 98004 11902', blood: 'AB+' },
+          { id: 'RJA202605', pin: '1234', name: 'Sourav Banerjee', class: 'Class VII', roll: 1, guardian: 'Bikash Banerjee', phone: '+91 89182 33410', blood: 'O-' },
+          { id: 'RJA202606', pin: '1234', name: 'Poulami Dutta', class: 'Class VII', roll: 2, guardian: 'Pradip Dutta', phone: '+91 94745 90123', blood: 'A-' },
+          { id: 'RJA202607', pin: '1234', name: 'Tanmoy Sarkar', class: 'Class VIII', roll: 1, guardian: 'Sujit Sarkar', phone: '+91 97331 55678', blood: 'B-' },
+          { id: 'RJA202608', pin: '1234', name: 'Sneha Roy', class: 'Class VIII', roll: 2, guardian: 'Amitava Roy', phone: '+91 98324 77812', blood: 'O+' }
+        ],
+        attendance: {
+          '2026-12-04_Class V': { 'RJA202601': 'P', 'RJA202602': 'A' },
+          '2026-12-05_Class V': { 'RJA202601': 'P', 'RJA202602': 'P' },
+          '2026-12-07_Class V': { 'RJA202601': 'P', 'RJA202602': 'P' },
+          '2026-12-05_Class VI': { 'RJA202603': 'A', 'RJA202604': 'P' },
+          '2026-12-07_Class VI': { 'RJA202603': 'P', 'RJA202604': 'P' },
+          '2026-12-05_Class VII': { 'RJA202605': 'P', 'RJA202606': 'A' },
+          '2026-12-07_Class VII': { 'RJA202605': 'P', 'RJA202606': 'P' },
+          '2026-12-05_Class VIII': { 'RJA202607': 'A', 'RJA202608': 'P' },
+          '2026-12-07_Class VIII': { 'RJA202607': 'P', 'RJA202608': 'P' }
+        },
+        studyMaterials: [
+          {
+            id: 1,
+            class: 'Class V',
+            subject: 'English & Bengali',
+            title: 'Grammar & Sahitya Chayan Revision Notes',
+            type: 'PDF Note',
+            updated: '04 Dec 2026',
+            summary: 'Chapter-wise Bengali & English grammar exercises, comprehension passages, and vocabulary builders.'
+          },
+          {
+            id: 2,
+            class: 'Class VI',
+            subject: 'English',
+            title: 'Parts of Speech & Paragraph Writing Worksheet',
+            type: 'Homework',
+            updated: '02 Dec 2026',
+            summary: 'Practice worksheet on tenses, prepositions, and moral story writing.'
+          },
+          {
+            id: 3,
+            class: 'Class VII',
+            subject: 'Mathematics',
+            title: 'Algebraic Expressions & Geometry Theorems',
+            type: 'Syllabus & Notes',
+            updated: '01 Dec 2026',
+            summary: 'Solved WBBSE algebra problems and triangle congruence properties for Final Term.'
+          },
+          {
+            id: 4,
+            class: 'Class VIII',
+            subject: 'Science',
+            title: 'Force, Pressure & Light Chapter Summary',
+            type: 'PDF Note',
+            updated: '28 Nov 2026',
+            summary: 'Ray diagrams, laws of reflection, and short-answer question bank.'
+          }
+        ],
+        results: [
+          { studentId: 'RJA202601', term: 'Half-Yearly Examination 2026', marks: { Bengali: 86, English: 88, Mathematics: 92, Science: 90, History: 84 } },
+          { studentId: 'RJA202602', term: 'Half-Yearly Examination 2026', marks: { Bengali: 91, English: 94, Mathematics: 89, Science: 90, History: 93 } },
+          { studentId: 'RJA202603', term: 'Half-Yearly Examination 2026', marks: { Bengali: 78, English: 81, Mathematics: 84, Science: 79, History: 76 } },
+          { studentId: 'RJA202604', term: 'Half-Yearly Examination 2026', marks: { Bengali: 85, English: 87, Mathematics: 84, Science: 86, History: 88 } },
+          { studentId: 'RJA202605', term: 'Half-Yearly Examination 2026', marks: { Bengali: 80, English: 79, Mathematics: 88, Science: 85, History: 77 } },
+          { studentId: 'RJA202606', term: 'Half-Yearly Examination 2026', marks: { Bengali: 90, English: 92, Mathematics: 89, Science: 91, History: 87 } },
+          { studentId: 'RJA202607', term: 'Half-Yearly Examination 2026', marks: { Bengali: 81, English: 84, Mathematics: 86, Science: 83, History: 80 } },
+          { studentId: 'RJA202608', term: 'Half-Yearly Examination 2026', marks: { Bengali: 89, English: 90, Mathematics: 87, Science: 85, History: 88 } }
+        ],
+        fees: [
+          { id: 'FEE-2026-01', studentId: 'RJA202601', term: 'Q3 Tuition & Lab Fee', amount: 1800, status: 'Paid', date: '10 Nov 2026' },
+          { id: 'FEE-2026-02', studentId: 'RJA202602', term: 'Q3 Tuition & Lab Fee', amount: 1800, status: 'Paid', date: '12 Nov 2026' },
+          { id: 'FEE-2026-03', studentId: 'RJA202603', term: 'Q3 Tuition & Lab Fee', amount: 1900, status: 'Pending', date: '-' },
+          { id: 'FEE-2026-04', studentId: 'RJA202604', term: 'Q3 Tuition & Lab Fee', amount: 1900, status: 'Paid', date: '15 Nov 2026' },
+          { id: 'FEE-2026-05', studentId: 'RJA202605', term: 'Q3 Tuition & Lab Fee', amount: 2000, status: 'Pending', date: '-' },
+          { id: 'FEE-2026-06', studentId: 'RJA202606', term: 'Q3 Tuition & Lab Fee', amount: 2000, status: 'Paid', date: '08 Nov 2026' },
+          { id: 'FEE-2026-07', studentId: 'RJA202607', term: 'Q3 Tuition & Lab Fee', amount: 2200, status: 'Pending', date: '-' },
+          { id: 'FEE-2026-08', studentId: 'RJA202608', term: 'Q3 Tuition & Lab Fee', amount: 2200, status: 'Paid', date: '18 Nov 2026' }
+        ],
+        gallery: [
+          { id: 1, title: 'Main Academic Block & Campus', category: 'Campus', date: 'Oct 2026', bg: 'linear-gradient(135deg,#103766,#1d4ed8)', imageUrl: '', presetIcon: 'campus', caption: 'Rampurhat J. N. Academy green campus & smart classrooms.' },
+          { id: 2, title: 'Annual Inter-House Sports Meet', category: 'Sports', date: 'Jan 2026', bg: 'linear-gradient(135deg,#15803D,#0d9488)', imageUrl: '', presetIcon: 'sports', caption: 'Track and field championship at the academy sports ground.' },
+          { id: 3, title: 'Rabindra Jayanti Cultural Evening', category: 'Events', date: 'May 2026', bg: 'linear-gradient(135deg,#d97706,#ea580c)', imageUrl: '', presetIcon: 'events', caption: 'Students performing songs, recitation, and drama.' },
+          { id: 4, title: 'Science & Computer Laboratory', category: 'Labs & Library', date: 'Aug 2026', bg: 'linear-gradient(135deg,#4338ca,#7e22ce)', imageUrl: '', presetIcon: 'labs', caption: 'Hands-on physics, chemistry & digital lab sessions for Class V–X.' }
+        ],
+        inquiries: [
+          { id: 101, name: 'Debashis Mondal', phone: '+91 97321 55890', topic: 'New Admission 2027', msg: 'Please share the admission form dates for Class VI.', date: '06 Dec 2026' }
+        ]
+      };
+
+      function cloneObj(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneObj(defaultState);
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return cloneObj(defaultState);
+          return Object.assign(cloneObj(defaultState), parsed);
+        } catch (err) {
+          return cloneObj(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore sandboxed storage quota limits
+        }
+      }
+
+      function loadAuth() {
+        try {
+          const raw = localStorage.getItem(AUTH_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveAuth(session) {
+        currentUser = session;
+        try {
+          if (session) {
+            localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+          } else {
+            localStorage.removeItem(AUTH_KEY);
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      let state = loadState();
+      let currentUser = loadAuth();
+      let currentRoute = 'dashboard';
+      let loginTab = 'teacher';
+      let toastTimer = null;
+
+      const filters = {
+        noticeCat: 'All',
+        studentQuery: '',
+        studentClass: 'All',
+        attendanceDate: '2026-12-07',
+        attendanceClass: 'Class V',
+        studyClass: 'All',
+        resultClass: 'Class V',
+        resultStudentId: 'RJA202601',
+        feeFilter: 'All',
+        galleryCat: 'All'
+      };
+
+      function isPublic() { return !currentUser; }
+      function isStudent() { return Boolean(currentUser && currentUser.role === 'student'); }
+      function isTeacher() { return Boolean(currentUser && currentUser.role === 'teacher'); }
+      function isAdmin() { return Boolean(currentUser && currentUser.role === 'admin'); }
+      function canEditAcademics() { return isTeacher() || isAdmin(); }
+
+      function getLoggedTeacher() {
+        if (!isTeacher()) return null;
+        return state.teachers.find(t => t.id.toLowerCase() === currentUser.id.toLowerCase()) || null;
+      }
+
+      function getLoggedStudent() {
+        if (!isStudent()) return null;
+        return state.students.find(s => s.id.toLowerCase() === currentUser.id.toLowerCase()) || null;
+      }
+
+      function getAllowedClasses() {
+        if (isAdmin()) return [...ALL_CLASSES];
+        if (isTeacher()) {
+          const t = getLoggedTeacher();
+          return t && Array.isArray(t.assignedClasses) ? t.assignedClasses : [];
+        }
+        return [];
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg, isError) {
+        const box = document.getElementById('toast-box');
+        const msgEl = document.getElementById('toast-message');
+        const dotEl = document.getElementById('toast-dot');
+        if (!box || !msgEl || !dotEl) return;
+        msgEl.textContent = msg;
+        dotEl.className = isError ? 'toast-dot error' : 'toast-dot';
+        box.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      }
+
+      function openModal(title, bodyHtml) {
+        const overlay = document.getElementById('modal-overlay');
+        const titleEl = document.getElementById('modal-title');
+        const bodyEl = document.getElementById('modal-body');
+        if (!overlay || !titleEl || !bodyEl) return;
+        titleEl.textContent = title;
+        bodyEl.innerHTML = bodyHtml;
+        overlay.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        const overlay = document.getElementById('modal-overlay');
+        if (overlay) overlay.classList.add('hidden');
+      }
+
+      function getStudentAttendanceHistory(student) {
+        if (!student) return [];
+        const list = [];
+        Object.entries(state.attendance || {}).forEach(([key, sheet]) => {
+          const parts = key.split('_');
+          const dt = parts[0];
+          const cls = parts[1];
+          if (cls === student.class && sheet && Object.prototype.hasOwnProperty.call(sheet, student.id)) {
+            list.push({ date: dt, status: sheet[student.id] });
+          }
+        });
+        list.sort((a, b) => b.date.localeCompare(a.date));
+        return list;
+      }
+
+      function ensureAttendanceSheet(cls) {
+        const key = `${filters.attendanceDate}_${cls}`;
+        if (!state.attendance[key]) {
+          const sheet = {};
+          state.students.filter(s => s.class === cls).forEach(s => { sheet[s.id] = 'P'; });
+          state.attendance[key] = sheet;
+        }
+        return state.attendance[key];
+      }
+
+      function getGradeInfo(pct) {
+        if (pct >= 90) return { label: 'AA (Outstanding)', cls: 'badge-green' };
+        if (pct >= 80) return { label: 'A+ (Excellent)', cls: 'badge-gold' };
+        if (pct >= 70) return { label: 'A (Very Good)', cls: 'badge-navy' };
+        if (pct >= 60) return { label: 'B+ (Good)', cls: 'badge-amber' };
+        if (pct >= 35) return { label: 'B / C (Pass)', cls: 'badge-gray' };
+        return { label: 'D (Needs Improvement)', cls: 'badge-red' };
+      }
+
+      function updateTopBar() {
+        const titleEl = document.getElementById('top-bar-title');
+        const roleEl = document.getElementById('top-bar-role');
+        const mainBtnLabel = document.getElementById('btn-main-profile-label');
+        const loginBtn = document.getElementById('btn-top-login');
+
+        const titles = {
+          dashboard: 'Main Profile',
+          home: 'School Profile',
+          notice: 'Notice Board',
+          students: isStudent() ? 'My Profile' : 'Students & Faculty',
+          attendance: isStudent() ? 'My Attendance' : 'Attendance',
+          study: 'Study Notes',
+          results: isStudent() ? 'My Marksheet' : 'Results',
+          fees: isStudent() ? 'My Fees' : 'Fees',
+          gallery: 'Gallery',
+          contact: 'Contact Office'
+        };
+
+        if (titleEl) titleEl.textContent = titles[currentRoute] || 'Main Profile';
+        if (mainBtnLabel) {
+          mainBtnLabel.textContent = currentRoute === 'dashboard' ? 'Main Profile' : '← Main Profile';
+        }
+        if (roleEl) {
+          if (isAdmin()) roleEl.textContent = 'Admin: Principal Office';
+          else if (isTeacher()) {
+            const t = getLoggedTeacher();
+            roleEl.textContent = `Teacher: ${t ? t.name : currentUser.name}`;
+          } else if (isStudent()) {
+            const s = getLoggedStudent();
+            roleEl.textContent = `Student: ${s ? s.name : currentUser.name}`;
+          } else {
+            roleEl.textContent = 'Public View';
+          }
+        }
+        if (loginBtn) {
+          loginBtn.textContent = isPublic() ? 'Login / Role' : 'Switch Role';
+        }
+      }
+
+      // =====================================================================
+      // NAVIGATION & PORTAL LOGIN
+      // =====================================================================
+      function navigateTo(route) {
+        currentRoute = route;
+        updateTopBar();
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === route);
+        });
+
+        const main = document.getElementById('main-content');
+        if (main) main.scrollTop = 0;
+        renderView();
+      }
+
+      function openLoginModal(tab) {
+        if (tab) loginTab = tab;
+        const titles = {
+          student: 'Student Portal Login',
+          teacher: 'Teacher Portal Login',
+          admin: 'Administrative Login'
+        };
+        const hints = {
+          student: 'Sign in with your Student ID & PIN to view your Student Profile, Official Marksheet, Day-to-Day Present/Absent status, and Fee Receipts.',
+          teacher: 'Sign in with your Teacher ID (T01, T02) & PIN to mark daily attendance and enter exam marks for your assigned classes.',
+          admin: 'Full administrative control: add teachers, assign classes (Class V–X), admit students, edit gallery photos, and collect fees.'
+        };
+
+        let quickChips = '';
+        if (loginTab === 'student') {
+          quickChips = `
+            <div style="margin-bottom:12px;">
+              <div style="font-size:10px;font-weight:800;color:#6B7280;text-transform:uppercase;margin-bottom:6px;">Quick Demo Students (PIN: 1234):</div>
+              <div class="grid-2">
+                ${state.students.slice(0, 4).map(s => `
+                  <button type="button" class="btn btn-light" data-fill-id="${s.id}" style="flex-direction:column;align-items:flex-start;padding:7px 9px;">
+                    <span style="font-weight:800;color:#103766;">${s.id}</span>
+                    <span style="font-size:10px;color:#4B5563;">${escapeHtml(s.name)} (${s.class})</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (loginTab === 'teacher') {
+          quickChips = `
+            <div style="margin-bottom:12px;">
+              <div style="font-size:10px;font-weight:800;color:#6B7280;text-transform:uppercase;margin-bottom:6px;">Quick Demo Teachers (PIN: 1234):</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${state.teachers.map(t => `
+                  <button type="button" class="btn btn-light" data-fill-id="${t.id}" style="justify-content:space-between;padding:8px 10px;background:#ECFDF5;border-color:#A7F3D0;">
+                    <span style="text-align:left;">
+                      <strong style="color:#103766;">${t.id} • ${escapeHtml(t.name)}</strong><br/>
+                      <span style="font-size:10px;color:#374151;">${escapeHtml(t.subject)}</span>
+                    </span>
+                    <span class="badge badge-green">${t.assignedClasses.length ? t.assignedClasses.join(', ') : 'No Class'}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          quickChips = `
+            <div style="margin-bottom:12px;">
+              <button type="button" class="btn btn-light" data-fill-id="admin" style="width:100%;justify-content:center;color:#15803D;">
+                One-Click Demo Fill (admin / 1234)
+              </button>
+            </div>
+          `;
+        }
+
+        openModal(titles[loginTab], `
+          <div class="tab-bar">
+            <button type="button" class="tab-btn ${loginTab === 'student' ? 'active' : ''}" data-login-tab="student">Student</button>
+            <button type="button" class="tab-btn ${loginTab === 'teacher' ? 'active' : ''}" data-login-tab="teacher">Teacher</button>
+            <button type="button" class="tab-btn ${loginTab === 'admin' ? 'active' : ''}" data-login-tab="admin">Admin</button>
+          </div>
+          <div class="card" style="background:#EFF6FF;border-color:#DBEAFE;margin-bottom:12px;font-size:11.5px;line-height:1.45;">
+            ${hints[loginTab]}
+          </div>
+          <form id="portal-login-form">
+            <div class="form-group">
+              <label class="form-label">${loginTab === 'student' ? 'Student ID *' : loginTab === 'teacher' ? 'Teacher ID *' : 'Admin Username *'}</label>
+              <input type="text" id="login-id" class="form-input" required placeholder="${loginTab === 'student' ? 'e.g. RJA202601' : loginTab === 'teacher' ? 'e.g. T01' : 'admin'}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Security PIN *</label>
+              <input type="password" id="login-pin" class="form-input" required placeholder="1234" />
+            </div>
+            ${quickChips}
+            <button type="submit" class="btn btn-navy btn-full">
+              Sign In as ${loginTab === 'student' ? 'Student' : loginTab === 'teacher' ? 'Teacher' : 'Administrator'}
+            </button>
+          </form>
+        `);
+      }
+
+      // =====================================================================
+      // SHARED HEADER & ROLE ACCESS BAR
+      // =====================================================================
+      function renderRoleBar() {
+        if (isAdmin()) {
+          return `
+            <div class="role-bar admin-mode">
+              <div>
+                <span class="role-badge navy">Admin: Principal Office</span>
+                <div class="role-name-text">Full Administrative Control</div>
+              </div>
+              <div class="role-actions">
+                <button type="button" class="btn btn-navy" data-action="manage-teachers">Teachers (${state.teachers.length})</button>
+                <button type="button" class="btn btn-danger-outline" data-action="logout">Logout</button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (isTeacher()) {
+          const t = getLoggedTeacher();
+          const assigned = t ? t.assignedClasses : [];
+          return `
+            <div class="role-bar teacher-mode">
+              <div class="role-bar-row">
+                <div>
+                  <span class="role-badge green">Teacher: ${t ? escapeHtml(t.name) : escapeHtml(currentUser.name)}</span>
+                  <div class="role-name-text">ID: ${t ? t.id : currentUser.id} • ${t ? escapeHtml(t.subject) : ''}</div>
+                </div>
+                <button type="button" class="btn btn-danger-outline" data-action="logout">Logout</button>
+              </div>
+              <div class="class-chip-row">
+                <strong style="color:#065F46;">Assigned Classes:</strong>
+                ${assigned.length
+                  ? assigned.map(c => `<span class="class-chip">${c}</span>`).join('')
+                  : '<span style="color:#DC2626;font-weight:700;">None assigned (Contact Admin)</span>'
+                }
+              </div>
+            </div>
+          `;
+        }
+
+        if (isStudent()) {
+          const s = getLoggedStudent();
+          return `
+            <div class="role-bar student-mode">
+              <div>
+                <span class="role-badge navy">Student: ${s ? escapeHtml(s.name) : escapeHtml(currentUser.name)}</span>
+                <div class="role-name-text">${s ? `${s.class} • Roll ${s.roll} (${s.id})` : ''}</div>
+              </div>
+              <button type="button" class="btn btn-danger-outline" data-action="logout">Logout</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="role-bar">
+            <div>
+              <span class="role-badge">Public View</span>
+              <div class="role-subtext">Read-only school profile</div>
+            </div>
+            <div class="role-actions">
+              <button type="button" class="btn btn-green" data-open-login="student">Student</button>
+              <button type="button" class="btn btn-light" data-open-login="teacher">Teacher</button>
+              <button type="button" class="btn btn-navy" data-open-login="admin">Admin</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHeaderBlock() {
+        return `
+          ${renderRoleBar()}
+          <div class="academy-card">
+            <h1 class="academy-title">RAMPURHAT J. N.<br />ACADEMY</h1>
+            <div class="academy-subtitle">SCHOOL APP</div>
+            <div class="academy-tagline">Knowledge is Power</div>
+            <div class="estd-wrap">
+              <span class="estd-badge">ESTD. 2021</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // =====================================================================
+      // VIEWS
+      // =====================================================================
+      function renderMainDashboard() {
+        const tiles = [
+          { id: 'home', label: 'Home' },
+          { id: 'notice', label: 'Notice' },
+          { id: 'students', label: 'Students' },
+          { id: 'attendance', label: 'Attendance' },
+          { id: 'study', label: 'Study' },
+          { id: 'results', label: 'Results' },
+          { id: 'fees', label: 'Fees' },
+          { id: 'gallery', label: 'Gallery' },
+          { id: 'contact', label: 'Contact' }
+        ];
+
+        let quickShortcut = '';
+        if (isAdmin()) {
+          quickShortcut = `
+            <div class="grid-2">
+              <button type="button" class="btn btn-navy" data-action="manage-teachers" style="padding:11px;justify-content:space-between;">
+                <span>Manage Teachers (${state.teachers.length})</span>
+                <span>→</span>
+              </button>
+              <button type="button" class="btn btn-green" data-nav="gallery" style="padding:11px;justify-content:space-between;">
+                <span>Edit Gallery (${state.gallery.length})</span>
+                <span>→</span>
+              </button>
+            </div>
+          `;
+        } else if (isTeacher()) {
+          quickShortcut = `
+            <div class="grid-2">
+              <button type="button" class="btn btn-green" data-nav="attendance" style="padding:11px;justify-content:space-between;">
+                <span>Mark Attendance</span>
+                <span>→</span>
+              </button>
+              <button type="button" class="btn btn-navy" data-nav="results" style="padding:11px;justify-content:space-between;">
+                <span>Marks Entry</span>
+                <span>→</span>
+              </button>
+            </div>
+          `;
+        } else if (isStudent()) {
+          const s = getLoggedStudent();
+          const hist = getStudentAttendanceHistory(s);
+          const pres = hist.filter(h => h.status === 'P').length;
+          const pct = hist.length ? Math.round((pres / hist.length) * 100) : 100;
+          quickShortcut = `
+            <div class="grid-2">
+              <button type="button" class="btn btn-green" data-nav="attendance" style="padding:11px;justify-content:space-between;">
+                <span>Attendance: ${pct}%</span>
+                <span>→</span>
+              </button>
+              <button type="button" class="btn btn-navy" data-nav="results" style="padding:11px;justify-content:space-between;">
+                <span>My Marksheet</span>
+                <span>→</span>
+              </button>
+            </div>
+          `;
+        }
+
+        const latest = state.notices[0];
+        return `
+          ${renderHeaderBlock()}
+          ${quickShortcut}
+          <div class="module-grid">
+            ${tiles.map(t => `
+              <button type="button" class="module-tile" data-nav="${t.id}">
+                ${TILE_ICONS[t.id]}
+                <span class="module-label">${t.label}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="notice-banner" data-nav="notice">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div class="notice-icon-box">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              </div>
+              <div style="min-width:0;">
+                <div style="font-size:10px;font-weight:800;color:#103766;text-transform:uppercase;">Latest Announcement</div>
+                <div style="font-size:12px;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  ${latest ? escapeHtml(latest.title) : 'Welcome to Rampurhat J. N. Academy'}
+                </div>
+              </div>
+            </div>
+            <span style="color:#6B7280;font-weight:700;">›</span>
+          </div>
+          <div class="footer-note">Rampurhat J. N. Academy • Official School Profile</div>
+        `;
+      }
+
+      function renderHomeOverview() {
+        return `
+          ${renderHeaderBlock()}
+          <div class="grid-2">
+            <div class="card">
+              <div style="font-size:11px;color:#6B7280;font-weight:600;">Enrolled Students</div>
+              <div style="font-size:22px;font-weight:800;margin-top:2px;">${state.students.length}</div>
+              <div style="font-size:11px;color:#15803D;font-weight:600;">Classes V – X</div>
+            </div>
+            <div class="card">
+              <div style="font-size:11px;color:#6B7280;font-weight:600;">Assigned Faculty</div>
+              <div style="font-size:22px;font-weight:800;margin-top:2px;">${state.teachers.length}</div>
+              <div style="font-size:11px;color:#103766;font-weight:600;">Active Teachers</div>
+            </div>
+            <div class="card">
+              <div style="font-size:11px;color:#6B7280;font-weight:600;">Active Notices</div>
+              <div style="font-size:22px;font-weight:800;margin-top:2px;">${state.notices.length}</div>
+              <div style="font-size:11px;color:#6B7280;">Academic & Events</div>
+            </div>
+            <div class="card">
+              <div style="font-size:11px;color:#6B7280;font-weight:600;">Study Materials</div>
+              <div style="font-size:22px;font-weight:800;margin-top:2px;">${state.studyMaterials.length}</div>
+              <div style="font-size:11px;color:#6B7280;">Syllabus & PDFs</div>
+            </div>
+          </div>
+
+          <div class="card-white">
+            <span class="badge badge-navy">Main School Profile</span>
+            <h3 style="font-size:15px;font-weight:800;color:#103766;margin-top:6px;">About Rampurhat J. N. Academy</h3>
+            <p style="font-size:12px;color:#4B5563;line-height:1.55;margin-top:6px;">
+              Established in <strong>2021</strong> at College Para Road, Rampurhat, Birbhum (West Bengal), <strong>Rampurhat J. N. Academy</strong> is dedicated to holistic academic excellence guided by our motto <strong>"Knowledge is Power"</strong>.
+            </p>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F3F4F6;font-size:12px;display:flex;flex-direction:column;gap:5px;">
+              <div><strong>Affiliation / Medium:</strong> WBBSE Curriculum • Bengali & English Medium</div>
+              <div><strong>Academic Session:</strong> 2026 – 2027 (Classes V to X)</div>
+              <div><strong>Campus Timings:</strong> Mon – Sat, 9:45 AM – 4:15 PM</div>
+            </div>
+          </div>
+
+          <div class="card" style="background:#EFF6FF;border-color:#DBEAFE;">
+            <div style="font-size:11px;font-weight:800;color:#103766;text-transform:uppercase;">From the Principal's Desk</div>
+            <p style="font-size:12px;color:#1F2937;line-height:1.5;margin-top:5px;font-style:italic;">
+              "Our mission is to nurture curious minds with strong moral values, scientific temperament, and digital transparency between teachers, students, and parents."
+            </p>
+          </div>
+        `;
+      }
+
+      function renderNoticeModule() {
+        const cats = ['All', 'Academic', 'Event', 'General'];
+        const list = filters.noticeCat === 'All'
+          ? state.notices
+          : state.notices.filter(n => n.category === filters.noticeCat);
+
+        return `
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">School Notice Board</h2>
+              <p class="section-sub">Official circulars & exam updates</p>
+            </div>
+            ${canEditAcademics() ? `<button type="button" class="btn btn-navy" data-action="add-notice">+ Post Notice</button>` : ''}
+          </div>
+          <div class="filter-row">
+            ${cats.map(c => `<button type="button" class="filter-pill ${filters.noticeCat === c ? 'active' : ''}" data-notice-cat="${c}">${c}</button>`).join('')}
+          </div>
+          ${list.map(n => `
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                <div>
+                  <span class="badge badge-navy">${escapeHtml(n.category)}</span>
+                  <span class="badge ${n.priority === 'Urgent' ? 'badge-red' : 'badge-amber'}">${escapeHtml(n.priority)}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:11px;color:#6B7280;">${escapeHtml(n.date)}</span>
+                  ${canEditAcademics() ? `<button type="button" class="btn btn-danger-outline" style="padding:3px 7px;font-size:10px;" data-del-notice="${n.id}">Delete</button>` : ''}
+                </div>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;color:#111827;margin-bottom:4px;">${escapeHtml(n.title)}</div>
+              <div style="font-size:12px;color:#4B5563;line-height:1.45;">${escapeHtml(n.body)}</div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      function renderStudentsModule() {
+        if (isPublic()) {
+          return `
+            <div class="card" style="text-align:center;padding:24px 16px;">
+              <span class="badge badge-gold">Protected Student Profiles</span>
+              <h2 class="section-title" style="margin-top:8px;">Student & Faculty Directory</h2>
+              <p class="section-sub" style="line-height:1.5;margin-top:6px;">
+                Personal student records are protected in Public View. Sign in with your <strong>Student ID</strong> to view your personal profile card, or sign in as <strong>Teacher / Admin</strong>.
+              </p>
+              <div style="display:flex;justify-content:center;gap:8px;margin-top:14px;">
+                <button type="button" class="btn btn-green" data-open-login="student">Student Login</button>
+                <button type="button" class="btn btn-navy" data-open-login="teacher">Staff Login</button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (isStudent()) {
+          const s = getLoggedStudent();
+          if (!s) return '<div class="card">Student profile not found.</div>';
+          return `
+            <div>
+              <h2 class="section-title">My Student Profile</h2>
+              <p class="section-sub">Official Academy Identity Card</p>
+            </div>
+            <div class="card-white" style="padding:0;overflow:hidden;">
+              <div style="background:#103766;color:#fff;padding:16px;">
+                <div style="font-size:10px;font-weight:800;color:#FACC15;text-transform:uppercase;">Rampurhat J. N. Academy</div>
+                <div style="font-size:17px;font-weight:800;margin-top:2px;">${escapeHtml(s.name)}</div>
+                <div style="font-size:12px;opacity:0.9;">${s.class} • Roll No: ${s.roll}</div>
+              </div>
+              <div style="padding:14px;font-size:12.5px;">
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F3F4F6;">
+                  <span style="color:#6B7280;">Student ID</span><strong style="color:#103766;">${s.id}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F3F4F6;">
+                  <span style="color:#6B7280;">Guardian</span><strong>${escapeHtml(s.guardian)}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F3F4F6;">
+                  <span style="color:#6B7280;">Phone</span><strong>${escapeHtml(s.phone)}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;">
+                  <span style="color:#6B7280;">Blood Group</span><strong style="color:#DC2626;">${escapeHtml(s.blood)}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Admin & Teacher View
+        const q = filters.studentQuery.toLowerCase();
+        const filtered = state.students.filter(s => {
+          const okClass = filters.studentClass === 'All' || s.class === filters.studentClass;
+          const okQ = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+          return okClass && okQ;
+        });
+
+        return `
+          ${isAdmin() ? `
+            <div class="card" style="background:#FFFBEB;border-color:#FDE68A;">
+              <div class="section-header" style="margin-bottom:8px;">
+                <div>
+                  <span class="badge badge-gold">Admin Faculty Control</span>
+                  <div style="font-size:14px;font-weight:800;margin-top:4px;">Teachers & Class Assignments (${state.teachers.length})</div>
+                </div>
+                <button type="button" class="btn btn-green" data-action="add-teacher">+ Add Teacher</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${state.teachers.map(t => `
+                  <div class="card-white" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <div><span class="badge badge-navy">${t.id}</span> <strong style="font-size:12.5px;">${escapeHtml(t.name)}</strong> <span style="font-size:10px;color:#6B7280;">(PIN: ${t.pin})</span></div>
+                      <div style="font-size:11px;color:#4B5563;margin-top:2px;">${escapeHtml(t.subject)}</div>
+                      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+                        ${t.assignedClasses.length
+                          ? t.assignedClasses.map(c => `<span class="badge badge-green">${c}</span>`).join('')
+                          : '<span class="badge badge-red">No Class Assigned</span>'}
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:4px;">
+                      <button type="button" class="btn btn-light" style="padding:4px 8px;font-size:10px;" data-edit-teacher="${t.id}">Assign</button>
+                      <button type="button" class="btn btn-danger-outline" style="padding:4px 8px;font-size:10px;" data-del-teacher="${t.id}">Del</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Students Roll (${state.students.length})</h2>
+              <p class="section-sub">Active session 2026–2027</p>
+            </div>
+            ${isAdmin() ? `<button type="button" class="btn btn-green" data-action="add-student">+ Admit Student</button>` : ''}
+          </div>
+
+          <input type="text" id="student-search-input" class="form-input" value="${escapeHtml(filters.studentQuery)}" placeholder="Search student name or ID (RJA202601)..." />
+
+          <div class="filter-row">
+            ${['All', ...ALL_CLASSES].map(c => `<button type="button" class="filter-pill ${filters.studentClass === c ? 'active' : ''}" data-stu-class="${c}">${c}</button>`).join('')}
+          </div>
+
+          ${filtered.map(s => `
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <div style="font-size:13px;font-weight:800;">${escapeHtml(s.name)} <span class="badge badge-gray">Roll ${s.roll}</span></div>
+                <div style="font-size:11px;color:#4B5563;margin-top:2px;">${s.class} • ID: <strong>${s.id}</strong> (PIN: ${s.pin || '1234'})</div>
+                <div style="font-size:11px;color:#6B7280;">Guardian: ${escapeHtml(s.guardian)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span class="badge badge-red">${escapeHtml(s.blood)}</span>
+                ${isAdmin() ? `<button type="button" class="btn btn-light" style="padding:4px 7px;font-size:10px;" data-edit-student="${s.id}">Edit</button>` : ''}
+                ${isAdmin() ? `<button type="button" class="btn btn-danger-outline" style="padding:4px 7px;font-size:10px;" data-del-student="${s.id}">Del</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      function renderAttendanceModule() {
+        if (isPublic()) {
+          const allSheets = Object.values(state.attendance || {});
+          let pTotal = 0;
+          let recTotal = 0;
+          allSheets.forEach(sh => {
+            Object.values(sh || {}).forEach(v => {
+              recTotal++;
+              if (v === 'P') pTotal++;
+            });
+          });
+          const overallPct = recTotal ? Math.round((pTotal / recTotal) * 100) : 92;
+
+          return `
+            <div>
+              <h2 class="section-title">Daily Attendance Summary</h2>
+              <p class="section-sub">School-wide presence overview (Public Read-Only)</p>
+            </div>
+            <div class="grid-3" style="text-align:center;">
+              <div class="card" style="background:#103766;color:#fff;padding:12px 6px;">
+                <div style="font-size:18px;font-weight:800;color:#FACC15;">${overallPct}%</div>
+                <div style="font-size:10px;text-transform:uppercase;">Avg Rate</div>
+              </div>
+              <div class="card" style="padding:12px 6px;">
+                <div style="font-size:18px;font-weight:800;">${state.students.length}</div>
+                <div style="font-size:10px;color:#6B7280;text-transform:uppercase;">Students</div>
+              </div>
+              <div class="card" style="background:#ECFDF5;padding:12px 6px;">
+                <div style="font-size:18px;font-weight:800;color:#15803D;">6</div>
+                <div style="font-size:10px;color:#065F46;text-transform:uppercase;">Classes</div>
+              </div>
+            </div>
+            <div class="card" style="text-align:center;padding:20px 14px;">
+              <p class="section-sub" style="line-height:1.5;">
+                Sign in with your <strong>Student ID & PIN</strong> to view your personal day-to-day Present / Absent log, or sign in as <strong>Teacher / Admin</strong> to mark attendance.
+              </p>
+              <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
+                <button type="button" class="btn btn-green" data-open-login="student">Student Login</button>
+                <button type="button" class="btn btn-navy" data-open-login="teacher">Teacher Login</button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (isStudent()) {
+          const s = getLoggedStudent();
+          const hist = getStudentAttendanceHistory(s);
+          const total = hist.length;
+          const pres = hist.filter(h => h.status === 'P').length;
+          const abs = total - pres;
+          const pct = total ? Math.round((pres / total) * 100) : 100;
+
+          return `
+            <div>
+              <h2 class="section-title">My Day-to-Day Attendance</h2>
+              <p class="section-sub">${escapeHtml(s.name)} • ${s.class} (Roll ${s.roll})</p>
+            </div>
+            <div class="grid-4" style="text-align:center;">
+              <div class="card" style="background:#103766;color:#fff;padding:10px 4px;">
+                <div style="font-size:16px;font-weight:800;color:#FACC15;">${pct}%</div>
+                <div style="font-size:9px;text-transform:uppercase;">Rate</div>
+              </div>
+              <div class="card" style="padding:10px 4px;">
+                <div style="font-size:16px;font-weight:800;">${total}</div>
+                <div style="font-size:9px;color:#6B7280;text-transform:uppercase;">Days</div>
+              </div>
+              <div class="card" style="background:#ECFDF5;padding:10px 4px;">
+                <div style="font-size:16px;font-weight:800;color:#15803D;">${pres}</div>
+                <div style="font-size:9px;color:#065F46;text-transform:uppercase;">Present</div>
+              </div>
+              <div class="card" style="background:#FEF2F2;padding:10px 4px;">
+                <div style="font-size:16px;font-weight:800;color:#DC2626;">${abs}</div>
+                <div style="font-size:9px;color:#991B1B;text-transform:uppercase;">Absent</div>
+              </div>
+            </div>
+            ${hist.length === 0 ? '<div class="card">No attendance records recorded yet.</div>' : ''}
+            ${hist.map(item => `
+              <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;">
+                <div>
+                  <div style="font-size:13px;font-weight:700;">${item.date}</div>
+                  <div style="font-size:11px;color:#6B7280;">${s.class} Daily Roll Call</div>
+                </div>
+                <span class="badge ${item.status === 'P' ? 'badge-green' : 'badge-red'}">
+                  ${item.status === 'P' ? 'PRESENT' : 'ABSENT'}
+                </span>
+              </div>
+            `).join('')}
+          `;
+        }
+
+        // Teacher or Admin Roll Call
+        const allowed = getAllowedClasses();
+        if (allowed.length === 0) {
+          return `
+            <div class="card" style="background:#FFFBEB;border-color:#FDE68A;text-align:center;padding:22px;">
+              <h3 style="font-size:15px;font-weight:800;">No Classes Assigned</h3>
+              <p style="font-size:12px;color:#4B5563;margin-top:6px;">
+                Ask the <strong>Administrator</strong> to assign classes to your Teacher ID (<strong>${currentUser.id}</strong>) to mark attendance.
+              </p>
+            </div>
+          `;
+        }
+
+        if (!allowed.includes(filters.attendanceClass)) {
+          filters.attendanceClass = allowed[0];
+        }
+
+        const classStudents = state.students.filter(s => s.class === filters.attendanceClass);
+        const sheet = ensureAttendanceSheet(filters.attendanceClass);
+        const presentCount = classStudents.filter(s => (sheet[s.id] || 'P') === 'P').length;
+
+        return `
+          <div>
+            <h2 class="section-title">Daily Attendance Roll Call</h2>
+            <p class="section-sub">${isTeacher() ? `Assigned Classes: ${allowed.join(', ')}` : 'Admin Access: All Classes'}</p>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label">${isTeacher() ? 'Assigned Class' : 'Select Class'}</label>
+              <select id="att-class-select" class="form-select">
+                ${allowed.map(c => `<option value="${c}" ${filters.attendanceClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Session Date</label>
+              <input type="date" id="att-date-input" class="form-input" value="${filters.attendanceDate}" />
+            </div>
+          </div>
+          <div class="grid-3" style="text-align:center;">
+            <div class="card" style="padding:10px;"><strong style="color:#103766;font-size:16px;">${classStudents.length}</strong><div style="font-size:10px;color:#6B7280;">TOTAL</div></div>
+            <div class="card" style="background:#ECFDF5;padding:10px;"><strong style="color:#15803D;font-size:16px;">${presentCount}</strong><div style="font-size:10px;color:#065F46;">PRESENT</div></div>
+            <div class="card" style="background:#FEF2F2;padding:10px;"><strong style="color:#DC2626;font-size:16px;">${classStudents.length - presentCount}</strong><div style="font-size:10px;color:#991B1B;">ABSENT</div></div>
+          </div>
+          ${classStudents.length === 0 ? `<div class="card">No students enrolled in ${filters.attendanceClass}.</div>` : ''}
+          ${classStudents.map(s => {
+            const isPres = (sheet[s.id] || 'P') === 'P';
+            return `
+              <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;">
+                <div>
+                  <div style="font-size:13px;font-weight:800;">Roll ${s.roll}. ${escapeHtml(s.name)}</div>
+                  <div style="font-size:11px;color:#6B7280;">${s.id}</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn ${isPres ? 'btn-green' : 'btn-light'}" data-att-stu="${s.id}" data-att-val="P">Present</button>
+                  <button type="button" class="btn ${!isPres ? 'btn-danger-outline' : 'btn-light'}" style="${!isPres ? 'background:#DC2626;color:#fff;border-color:#DC2626;' : ''}" data-att-stu="${s.id}" data-att-val="A">Absent</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+          <button type="button" class="btn btn-navy btn-full" data-action="save-attendance">Save & Sync Attendance</button>
+        `;
+      }
+
+      function renderStudyModule() {
+        const list = filters.studyClass === 'All'
+          ? state.studyMaterials
+          : state.studyMaterials.filter(m => m.class === filters.studyClass);
+
+        return `
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Study & Syllabus</h2>
+              <p class="section-sub">Lecture notes & homework worksheets</p>
+            </div>
+            ${canEditAcademics() ? `<button type="button" class="btn btn-navy" data-action="add-study">+ Upload Note</button>` : ''}
+          </div>
+          <div class="filter-row">
+            ${['All', ...ALL_CLASSES].map(c => `<button type="button" class="filter-pill ${filters.studyClass === c ? 'active' : ''}" data-study-class="${c}">${c}</button>`).join('')}
+          </div>
+          ${list.map(m => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="badge badge-navy">${m.class} • ${escapeHtml(m.subject)}</span>
+                <span class="badge badge-green">${escapeHtml(m.type)}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">${escapeHtml(m.title)}</div>
+              <div style="font-size:12px;color:#4B5563;line-height:1.45;">${escapeHtml(m.summary)}</div>
+              <div style="font-size:11px;color:#6B7280;margin-top:8px;">Updated: ${escapeHtml(m.updated)}</div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      function renderResultsModule() {
+        if (isPublic()) {
+          return `
+            <div>
+              <h2 class="section-title">Academic Results Overview</h2>
+              <p class="section-sub">Half-Yearly Examination 2026 Highlights</p>
+            </div>
+            <div class="grid-3" style="text-align:center;">
+              <div class="card" style="background:#103766;color:#fff;padding:12px 6px;">
+                <div style="font-size:18px;font-weight:800;color:#FACC15;">100%</div>
+                <div style="font-size:10px;text-transform:uppercase;">Pass Rate</div>
+              </div>
+              <div class="card" style="background:#ECFDF5;padding:12px 6px;">
+                <div style="font-size:18px;font-weight:800;color:#15803D;">91.4%</div>
+                <div style="font-size:10px;color:#065F46;text-transform:uppercase;">Top Score</div>
+              </div>
+              <div class="card" style="padding:12px 6px;">
+                <div style="font-size:18px;font-weight:800;">AA / A+</div>
+                <div style="font-size:10px;color:#6B7280;text-transform:uppercase;">Top Grade</div>
+              </div>
+            </div>
+            <div class="card" style="text-align:center;padding:20px 14px;">
+              <p class="section-sub" style="line-height:1.5;">
+                Individual marksheets are private. Students can sign in with their <strong>Student ID & PIN</strong> to view or print their Official Marksheet, or Teachers can sign in to enter marks.
+              </p>
+              <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
+                <button type="button" class="btn btn-green" data-open-login="student">Student Login</button>
+                <button type="button" class="btn btn-navy" data-open-login="teacher">Teacher Login</button>
+              </div>
+            </div>
+          `;
+        }
+
+        let allowed = [];
+        let pool = state.students;
+
+        if (canEditAcademics()) {
+          allowed = getAllowedClasses();
+          if (allowed.length === 0) {
+            return `
+              <div class="card" style="background:#FFFBEB;border-color:#FDE68A;text-align:center;padding:22px;">
+                <h3 style="font-size:15px;font-weight:800;">No Classes Assigned for Marks Entry</h3>
+                <p style="font-size:12px;color:#4B5563;margin-top:6px;">
+                  Ask the <strong>Administrator</strong> to assign classes to your Teacher ID (<strong>${currentUser.id}</strong>) before entering marks.
+                </p>
+              </div>
+            `;
+          }
+          if (!allowed.includes(filters.resultClass)) {
+            filters.resultClass = allowed[0];
+          }
+          pool = state.students.filter(s => s.class === filters.resultClass);
+        }
+
+        const targetStudent = isStudent()
+          ? getLoggedStudent()
+          : (pool.find(s => s.id === filters.resultStudentId) || pool[0] || null);
+
+        if (!targetStudent) {
+          return `
+            <div>
+              <h2 class="section-title">Marks Entry & Results</h2>
+              <div class="form-group" style="margin-top:10px;">
+                <label class="form-label">Assigned Class</label>
+                <select id="res-class-select" class="form-select">
+                  ${allowed.map(c => `<option value="${c}" ${filters.resultClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="card">No students enrolled in ${filters.resultClass}.</div>
+            </div>
+          `;
+        }
+
+        filters.resultStudentId = targetStudent.id;
+        let rec = state.results.find(r => r.studentId === targetStudent.id);
+        if (!rec) {
+          rec = { studentId: targetStudent.id, term: 'Half-Yearly Examination 2026', marks: { Bengali: 80, English: 82, Mathematics: 85, Science: 84, History: 80 } };
+          state.results.push(rec);
+          saveState();
+        }
+
+        const entries = Object.entries(rec.marks);
+        const total = entries.reduce((acc, [, v]) => acc + Number(v), 0);
+        const maxTotal = entries.length * 100;
+        const pct = ((total / maxTotal) * 100).toFixed(1);
+        const grade = getGradeInfo(Number(pct));
+        const passed = entries.every(([, v]) => Number(v) >= 35);
+
+        return `
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">${isStudent() ? 'My Official Marksheet' : 'Marks Entry & Results'}</h2>
+              <p class="section-sub">${isTeacher() ? `Assigned Classes: ${allowed.join(', ')}` : 'Subject-wise score report'}</p>
+            </div>
+            ${canEditAcademics()
+              ? `<button type="button" class="btn btn-green" data-edit-marks="${targetStudent.id}">Enter Marks</button>`
+              : `<button type="button" class="btn btn-navy" data-action="print-marksheet">Print</button>`
+            }
+          </div>
+
+          ${!isStudent() ? `
+            <div class="grid-2">
+              <div>
+                <label class="form-label">${isTeacher() ? 'Assigned Class' : 'Class'}</label>
+                <select id="res-class-select" class="form-select">
+                  ${allowed.map(c => `<option value="${c}" ${filters.resultClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Select Student</label>
+                <select id="res-student-select" class="form-select">
+                  ${pool.map(s => `<option value="${s.id}" ${s.id === targetStudent.id ? 'selected' : ''}>Roll ${s.roll}. ${escapeHtml(s.name)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          ` : ''}
+
+          <div id="printable-marksheet" class="card-white" style="padding:0;overflow:hidden;">
+            <div style="background:#103766;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <div style="font-size:10px;font-weight:800;color:#FACC15;text-transform:uppercase;">Rampurhat J. N. Academy • Marksheet</div>
+                <div style="font-size:16px;font-weight:800;margin-top:2px;">${escapeHtml(targetStudent.name)}</div>
+                <div style="font-size:11px;opacity:0.9;">${targetStudent.class} • Roll No: ${targetStudent.roll} • ID: ${targetStudent.id}</div>
+                <div style="font-size:10px;color:#FACC15;margin-top:2px;">${escapeHtml(rec.term)}</div>
+              </div>
+              <span class="badge ${passed ? 'badge-green' : 'badge-red'}" style="background:${passed ? '#15803D' : '#DC2626'};color:#fff;">
+                ${passed ? 'PASSED' : 'COMPARTMENT'}
+              </span>
+            </div>
+            <div style="padding:14px;">
+              ${entries.map(([sub, val]) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;">
+                  <strong>${escapeHtml(sub)}</strong>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="progress-track"><div class="progress-fill" style="width:${val}%;"></div></div>
+                    <strong style="width:46px;text-align:right;">${val}/100</strong>
+                  </div>
+                </div>
+              `).join('')}
+              <div class="card" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:11px;color:#6B7280;">Grand Total</div>
+                  <div style="font-size:15px;font-weight:800;">${total} / ${maxTotal} <span style="color:#103766;font-size:12px;">(${pct}%)</span></div>
+                </div>
+                <span class="badge ${grade.cls}">${grade.label}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFeesModule() {
+        if (isPublic()) {
+          return `
+            <div>
+              <h2 class="section-title">Academic Fee Structure</h2>
+              <p class="section-sub">Quarterly Tuition & Lab Fees (Session 2026–2027)</p>
+            </div>
+            <div class="grid-3" style="text-align:center;">
+              <div class="card"><div style="font-size:11px;color:#6B7280;">Class V–VI</div><strong style="font-size:15px;">₹1,800</strong></div>
+              <div class="card"><div style="font-size:11px;color:#6B7280;">Class VII–VIII</div><strong style="font-size:15px;">₹2,000</strong></div>
+              <div class="card"><div style="font-size:11px;color:#6B7280;">Class IX–X</div><strong style="font-size:15px;">₹2,400</strong></div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <p style="font-size:12px;color:#4B5563;margin-bottom:10px;">Sign in with your <strong>Student ID</strong> to check your personal fee dues & receipts.</p>
+              <button type="button" class="btn btn-green" data-open-login="student">Student Login</button>
+            </div>
+          `;
+        }
+
+        if (isStudent()) {
+          const s = getLoggedStudent();
+          const myFees = state.fees.filter(f => f.studentId === s.id);
+          return `
+            <div>
+              <h2 class="section-title">My Fee Status</h2>
+              <p class="section-sub">${escapeHtml(s.name)} • ${s.class} (${s.id})</p>
+            </div>
+            ${myFees.map(f => `
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div style="font-size:13.5px;font-weight:800;">${escapeHtml(f.term)}</div>
+                    <div style="font-size:11px;color:#6B7280;">Invoice: ${f.id}</div>
+                  </div>
+                  <span class="badge ${f.status === 'Paid' ? 'badge-green' : 'badge-amber'}">${f.status}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #E5E7EB;">
+                  <strong style="font-size:15px;">₹${f.amount.toLocaleString('en-IN')}</strong>
+                  ${f.status === 'Paid'
+                    ? `<button type="button" class="btn btn-navy" data-view-receipt="${f.id}">View Receipt</button>`
+                    : '<span style="font-size:11px;color:#92400E;font-weight:700;">Payable at School Counter</span>'}
+                </div>
+              </div>
+            `).join('')}
+          `;
+        }
+
+        const list = state.fees.filter(f => filters.feeFilter === 'All' || f.status === filters.feeFilter);
+        return `
+          <div>
+            <h2 class="section-title">Fees & Accounts</h2>
+            <p class="section-sub">${isAdmin() ? 'Collect fees & issue digital receipts' : 'Fee payment status'}</p>
+          </div>
+          <div class="filter-row">
+            ${['All', 'Paid', 'Pending'].map(st => `<button type="button" class="filter-pill ${filters.feeFilter === st ? 'active' : ''}" data-fee-filter="${st}">${st}</button>`).join('')}
+          </div>
+          ${list.map(f => {
+            const stu = state.students.find(s => s.id === f.studentId) || { name: f.studentId, class: '' };
+            return `
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div style="font-size:13px;font-weight:800;">${escapeHtml(stu.name)} (${f.studentId})</div>
+                    <div style="font-size:11px;color:#6B7280;">${stu.class} • ${escapeHtml(f.term)}</div>
+                  </div>
+                  <span class="badge ${f.status === 'Paid' ? 'badge-green' : 'badge-amber'}">${f.status}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #E5E7EB;">
+                  <strong style="font-size:14px;">₹${f.amount.toLocaleString('en-IN')}</strong>
+                  ${f.status === 'Paid'
+                    ? `<button type="button" class="btn btn-light" data-view-receipt="${f.id}">Receipt</button>`
+                    : isAdmin()
+                      ? `<button type="button" class="btn btn-green" data-collect-fee="${f.id}">Collect Payment</button>`
+                      : '<span style="font-size:11px;color:#6B7280;">Admin Only</span>'
+                  }
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      }
+
+      function renderGalleryModule() {
+        const categories = ['All', 'Campus', 'Events', 'Sports', 'Labs & Library', 'Academic'];
+        const list = filters.galleryCat === 'All'
+          ? state.gallery
+          : state.gallery.filter(g => g.category === filters.galleryCat);
+
+        const presetIcons = {
+          campus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+          sports: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+          events: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+          labs: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6l-4 9a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-9V3"/></svg>'
+        };
+
+        return `
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Campus Gallery</h2>
+              <p class="section-sub">${isAdmin() ? 'Admin Mode: Add, edit or remove campus photos' : 'Events & activities at Rampurhat J. N. Academy'}</p>
+            </div>
+            ${isAdmin() ? `<button type="button" class="btn btn-green" data-action="add-gallery">+ Add Photo</button>` : ''}
+          </div>
+
+          <div class="filter-row">
+            ${categories.map(c => `<button type="button" class="filter-pill ${filters.galleryCat === c ? 'active' : ''}" data-gallery-cat="${c}">${c}</button>`).join('')}
+          </div>
+
+          ${list.length === 0 ? `<div class="card" style="text-align:center;padding:20px;color:#6B7280;">No gallery photos in "${escapeHtml(filters.galleryCat)}" yet.</div>` : ''}
+
+          <div class="grid-2">
+            ${list.map(g => {
+              const hasImg = Boolean(g.imageUrl && g.imageUrl.trim());
+              const iconSvg = presetIcons[g.presetIcon] || presetIcons.campus;
+              return `
+                <div class="card" style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;">
+                  <div>
+                    <div class="gallery-banner" data-view-gallery="${g.id}" style="background:${escapeHtml(g.bg || 'linear-gradient(135deg,#103766,#1d4ed8)')};cursor:pointer;">
+                      ${hasImg ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.title)}" onerror="this.style.display='none'" />` : ''}
+                      <div class="gallery-banner-overlay" style="${hasImg ? 'background:rgba(0,0,0,0.35);padding:4px 8px;border-radius:8px;' : ''}">
+                        ${!hasImg ? iconSvg : ''}
+                        <div style="font-size:9.5px;font-weight:800;text-transform:uppercase;margin-top:3px;">${escapeHtml(g.date)}</div>
+                        <div style="font-size:10.5px;font-weight:800;">${escapeHtml(g.category)}</div>
+                      </div>
+                    </div>
+                    <div data-view-gallery="${g.id}" style="cursor:pointer;">
+                      <div style="font-size:12px;font-weight:800;margin-top:8px;color:#111827;">${escapeHtml(g.title)}</div>
+                      <div style="font-size:11px;color:#6B7280;margin-top:3px;line-height:1.35;">${escapeHtml(g.caption)}</div>
+                    </div>
+                  </div>
+                  ${isAdmin() ? `
+                    <div style="display:flex;gap:5px;margin-top:9px;padding-top:7px;border-top:1px solid #E5E7EB;">
+                      <button type="button" class="btn btn-light" style="flex:1;padding:5px 6px;font-size:10.5px;" data-edit-gallery="${g.id}">Edit</button>
+                      <button type="button" class="btn btn-danger-outline" style="flex:1;padding:5px 6px;font-size:10.5px;" data-del-gallery="${g.id}">Delete</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderContactModule() {
+        return `
+          <div>
+            <h2 class="section-title">Contact Academy</h2>
+            <p class="section-sub">Rampurhat, Birbhum, West Bengal</p>
+          </div>
+          <div class="academy-card" style="padding:18px;">
+            <div style="font-size:11px;font-weight:800;color:#FACC15;text-transform:uppercase;">Campus Address</div>
+            <div style="font-size:12.5px;color:#fff;margin-top:4px;line-height:1.45;">
+              Rampurhat J. N. Academy, College Para Road, Rampurhat, Dist. Birbhum, West Bengal – 731224
+            </div>
+            <div style="font-size:12px;color:#fff;margin-top:10px;opacity:0.9;">
+              Helpline: +91 3461 255 410 • info@rampurhatjnacademy.edu.in
+            </div>
+          </div>
+
+          ${isAdmin() ? `
+            <div class="card" style="background:#FFFBEB;border-color:#FDE68A;">
+              <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Parent Inquiries Inbox (${state.inquiries.length})</div>
+              ${state.inquiries.map(i => `
+                <div class="card-white" style="padding:10px;margin-bottom:6px;">
+                  <div style="font-size:12px;font-weight:800;">${escapeHtml(i.name)} (${escapeHtml(i.phone)})</div>
+                  <div style="font-size:11px;color:#103766;font-weight:700;">${escapeHtml(i.topic)}</div>
+                  <div style="font-size:11.5px;color:#4B5563;margin-top:3px;">${escapeHtml(i.msg)}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="card">
+            <h3 style="font-size:13.5px;font-weight:800;margin-bottom:10px;">Send Admission / General Inquiry</h3>
+            <form id="contact-inquiry-form">
+              <div class="form-group"><input type="text" id="inq-name" class="form-input" required placeholder="Parent / Student Name *" /></div>
+              <div class="form-group"><input type="tel" id="inq-phone" class="form-input" required placeholder="Mobile Number *" /></div>
+              <div class="form-group">
+                <select id="inq-topic" class="form-select">
+                  <option value="New Admission 2027">New Admission Inquiry (2027)</option>
+                  <option value="Fee & Accounts">Fee & Accounts Support</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group"><textarea id="inq-msg" rows="3" class="form-textarea" required placeholder="Write your message..."></textarea></div>
+              <button type="submit" class="btn btn-green btn-full">Send Message to Office</button>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderView() {
+        const main = document.getElementById('main-content');
+        if (!main) return;
+        let content = '';
+        switch (currentRoute) {
+          case 'dashboard': content = renderMainDashboard(); break;
+          case 'home': content = renderHomeOverview(); break;
+          case 'notice': content = renderNoticeModule(); break;
+          case 'students': content = renderStudentsModule(); break;
+          case 'attendance': content = renderAttendanceModule(); break;
+          case 'study': content = renderStudyModule(); break;
+          case 'results': content = renderResultsModule(); break;
+          case 'fees': content = renderFeesModule(); break;
+          case 'gallery': content = renderGalleryModule(); break;
+          case 'contact': content = renderContactModule(); break;
+          default: content = renderMainDashboard();
+        }
+        main.innerHTML = content;
+      }
+
+      // =====================================================================
+      // ADMIN & TEACHER MODALS
+      // =====================================================================
+      function openManageTeachersModal() {
+        if (!isAdmin()) return;
+        openModal('Manage Teachers & Class Assignments', `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:11.5px;color:#4B5563;">Assign classes for attendance & marks entry</span>
+            <button type="button" class="btn btn-green" data-action="add-teacher">+ Add Teacher</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${state.teachers.map(t => `
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <span class="badge badge-navy">${t.id}</span> <strong>${escapeHtml(t.name)}</strong>
+                    <div style="font-size:11px;color:#4B5563;margin-top:2px;">${escapeHtml(t.subject)} • PIN: ${t.pin}</div>
+                  </div>
+                  <button type="button" class="btn btn-light" data-edit-teacher="${t.id}">Assign Classes</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;">
+                  ${t.assignedClasses.length
+                    ? t.assignedClasses.map(c => `<span class="badge badge-green">${c}</span>`).join('')
+                    : '<span class="badge badge-red">No Classes Assigned</span>'}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `);
+      }
+
+      function openAddTeacherModal() {
+        if (!isAdmin()) return;
+        const nextId = 'T' + String(state.teachers.length + 1).padStart(2, '0');
+        openModal('Add New Teacher & Assign Classes', `
+          <form id="add-teacher-form">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Teacher ID *</label>
+                <input type="text" id="tch-id" class="form-input" required value="${nextId}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Login PIN *</label>
+                <input type="text" id="tch-pin" class="form-input" required value="1234" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teacher Full Name *</label>
+              <input type="text" id="tch-name" class="form-input" required placeholder="e.g. Moumita Chatterjee" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject Specialization *</label>
+              <input type="text" id="tch-subject" class="form-input" required placeholder="e.g. History & Geography" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Assign Classes (Attendance & Marks Entry)</label>
+              <div class="grid-3">
+                ${ALL_CLASSES.map(c => `
+                  <label style="display:flex;align-items:center;gap:5px;background:#F3F4F6;padding:7px;border-radius:10px;font-size:11.5px;font-weight:700;">
+                    <input type="checkbox" name="tch-cls" value="${c}" />
+                    <span>${c}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <button type="submit" class="btn btn-green btn-full">Create Teacher & Assign Classes</button>
+          </form>
+        `);
+      }
+
+      function openEditTeacherModal(tid) {
+        if (!isAdmin()) return;
+        const t = state.teachers.find(x => x.id === tid);
+        if (!t) return;
+        openModal(`Assign Classes: ${t.name} (${t.id})`, `
+          <form id="edit-teacher-form" data-tid="${t.id}">
+            <div class="form-group">
+              <label class="form-label">Teacher Name *</label>
+              <input type="text" id="edit-tch-name" class="form-input" required value="${escapeHtml(t.name)}" />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Subject *</label>
+                <input type="text" id="edit-tch-sub" class="form-input" required value="${escapeHtml(t.subject)}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Login PIN *</label>
+                <input type="text" id="edit-tch-pin" class="form-input" required value="${escapeHtml(t.pin)}" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Assigned Classes</label>
+              <div class="grid-3">
+                ${ALL_CLASSES.map(c => `
+                  <label style="display:flex;align-items:center;gap:5px;background:#F3F4F6;padding:7px;border-radius:10px;font-size:11.5px;font-weight:700;">
+                    <input type="checkbox" name="edit-tch-cls" value="${c}" ${t.assignedClasses.includes(c) ? 'checked' : ''} />
+                    <span>${c}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy btn-full">Save Class Assignment</button>
+          </form>
+        `);
+      }
+
+      function openEditStudentModal(sid) {
+        if (!isAdmin()) return;
+        const s = state.students.find(x => x.id === sid);
+        if (!s) return;
+        openModal(`Edit Student: ${s.name}`, `
+          <form id="edit-student-form" data-sid="${s.id}">
+            <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="ed-stu-name" class="form-input" required value="${escapeHtml(s.name)}" /></div>
+            <div class="grid-2">
+              <div class="form-group"><label class="form-label">Class</label><select id="ed-stu-class" class="form-select">${ALL_CLASSES.map(c => `<option value="${c}" ${s.class === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+              <div class="form-group"><label class="form-label">Roll No *</label><input type="number" id="ed-stu-roll" class="form-input" required value="${s.roll}" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label class="form-label">Login PIN *</label><input type="text" id="ed-stu-pin" class="form-input" required value="${escapeHtml(s.pin || '1234')}" /></div>
+              <div class="form-group"><label class="form-label">Blood Group</label><input type="text" id="ed-stu-blood" class="form-input" required value="${escapeHtml(s.blood)}" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Guardian Name *</label><input type="text" id="ed-stu-guardian" class="form-input" required value="${escapeHtml(s.guardian)}" /></div>
+            <div class="form-group"><label class="form-label">Phone *</label><input type="tel" id="ed-stu-phone" class="form-input" required value="${escapeHtml(s.phone)}" /></div>
+            <button type="submit" class="btn btn-navy btn-full">Save Student Profile</button>
+          </form>
+        `);
+      }
+
+      function openEditMarksModal(studentId) {
+        if (!canEditAcademics()) return;
+        const s = state.students.find(x => x.id === studentId);
+        const rec = state.results.find(r => r.studentId === studentId);
+        if (!s || !rec) return;
+
+        openModal(`Marks Entry: ${s.name} (${s.class})`, `
+          <form id="marks-entry-form" data-stu-id="${s.id}">
+            ${Object.entries(rec.marks).map(([sub, val]) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+                <label style="font-size:12.5px;font-weight:700;">${escapeHtml(sub)} (out of 100)</label>
+                <input type="number" name="${escapeHtml(sub)}" min="0" max="100" required value="${val}" class="form-input" style="width:84px;text-align:right;font-weight:800;" />
+              </div>
+            `).join('')}
+            <button type="submit" class="btn btn-green btn-full">Save & Publish Marks</button>
+          </form>
+        `);
+      }
+
+      const GALLERY_PRESETS = [
+        { id: 'navy', label: 'Navy Campus', bg: 'linear-gradient(135deg,#103766,#1d4ed8)', icon: 'campus' },
+        { id: 'green', label: 'Sports Green', bg: 'linear-gradient(135deg,#15803D,#0d9488)', icon: 'sports' },
+        { id: 'amber', label: 'Cultural Gold', bg: 'linear-gradient(135deg,#d97706,#ea580c)', icon: 'events' },
+        { id: 'purple', label: 'Science Lab', bg: 'linear-gradient(135deg,#4338ca,#7e22ce)', icon: 'labs' }
+      ];
+
+      let galleryDraftImage = '';
+      let gallerySelectedBg = GALLERY_PRESETS[0].bg;
+      let gallerySelectedIcon = GALLERY_PRESETS[0].icon;
+
+      function openGalleryEditorModal(galleryId) {
+        if (!isAdmin()) return;
+        const existing = galleryId != null ? state.gallery.find(g => g.id === Number(galleryId)) : null;
+        galleryDraftImage = existing ? (existing.imageUrl || '') : '';
+        gallerySelectedBg = existing ? (existing.bg || GALLERY_PRESETS[0].bg) : GALLERY_PRESETS[0].bg;
+        gallerySelectedIcon = existing ? (existing.presetIcon || 'campus') : 'campus';
+
+        const cats = ['Campus', 'Events', 'Sports', 'Labs & Library', 'Academic'];
+        openModal(existing ? 'Edit Gallery Photo' : 'Add New Gallery Photo', `
+          <form id="gallery-editor-form" data-edit-id="${existing ? existing.id : ''}">
+            <div class="form-group">
+              <label class="form-label">Photo Title *</label>
+              <input type="text" id="gal-title" class="form-input" required value="${existing ? escapeHtml(existing.title) : ''}" placeholder="e.g. Annual Cultural Fest 2026" />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select id="gal-cat" class="form-select">
+                  ${cats.map(c => `<option value="${c}" ${existing && existing.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date / Year Label *</label>
+                <input type="text" id="gal-date" class="form-input" required value="${existing ? escapeHtml(existing.date) : 'Dec 2026'}" placeholder="e.g. Dec 2026" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Upload Photo from Device (Optional)</label>
+              <input type="file" id="gal-file-input" accept="image/*" class="form-input" style="padding:6px;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Or Paste Image URL (Optional)</label>
+              <input type="url" id="gal-url-input" class="form-input" value="${existing && existing.imageUrl && !existing.imageUrl.startsWith('data:') ? escapeHtml(existing.imageUrl) : ''}" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Or Choose Campus Banner Theme</label>
+              <div class="grid-2">
+                ${GALLERY_PRESETS.map(p => `
+                  <button type="button" class="preset-swatch ${gallerySelectedBg === p.bg ? 'selected' : ''}" data-preset-bg="${p.bg}" data-preset-icon="${p.icon}" style="background:${p.bg};">
+                    ${p.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="gal-preview-box" class="gallery-banner" style="background:${gallerySelectedBg};margin-bottom:10px;">
+              ${galleryDraftImage ? `<img src="${escapeHtml(galleryDraftImage)}" alt="Preview" />` : ''}
+              <div class="gallery-banner-overlay" style="background:rgba(0,0,0,0.32);padding:4px 10px;border-radius:8px;">
+                <span style="font-size:11px;font-weight:800;">Live Card Preview</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description / Caption *</label>
+              <textarea id="gal-caption" rows="2" class="form-textarea" required placeholder="Short description of this campus moment...">${existing ? escapeHtml(existing.caption) : ''}</textarea>
+            </div>
+            <button type="submit" class="btn btn-green btn-full">${existing ? 'Save Gallery Changes' : 'Publish to Gallery'}</button>
+          </form>
+        `);
+      }
+
+      function openGalleryLightbox(galleryId) {
+        const g = state.gallery.find(item => item.id === Number(galleryId));
+        if (!g) return;
+        const hasImg = Boolean(g.imageUrl && g.imageUrl.trim());
+        openModal(g.title, `
+          <div style="border-radius:16px;overflow:hidden;border:1px solid #E5E7EB;">
+            <div style="min-height:190px;background:${escapeHtml(g.bg)};display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;padding:16px;text-align:center;">
+              ${hasImg ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.title)}" style="width:100%;max-height:260px;object-fit:cover;display:block;border-radius:10px;" onerror="this.style.display='none'" />` : ''}
+              <div style="margin-top:${hasImg ? '10px' : '0'};">
+                <span class="badge badge-gold">${escapeHtml(g.category)} • ${escapeHtml(g.date)}</span>
+              </div>
+            </div>
+            <div style="padding:14px;background:#fff;">
+              <div style="font-size:15px;font-weight:800;color:#111827;">${escapeHtml(g.title)}</div>
+              <p style="font-size:12.5px;color:#4B5563;margin-top:6px;line-height:1.5;">${escapeHtml(g.caption)}</p>
+              ${isAdmin() ? `
+                <div style="display:flex;gap:8px;margin-top:12px;">
+                  <button type="button" class="btn btn-navy" style="flex:1;" data-edit-gallery="${g.id}">Edit Photo</button>
+                  <button type="button" class="btn btn-danger-outline" style="flex:1;" data-del-gallery="${g.id}">Delete Photo</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `);
+      }
+
+      // =====================================================================
+      // GLOBAL EVENT DELEGATION
+      // =====================================================================
+      document.addEventListener('click', function (e) {
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          navigateTo(navBtn.getAttribute('data-nav'));
+          return;
+        }
+
+        const loginOpen = e.target.closest('[data-open-login]');
+        if (loginOpen) {
+          openLoginModal(loginOpen.getAttribute('data-open-login'));
+          return;
+        }
+
+        const loginTabBtn = e.target.closest('[data-login-tab]');
+        if (loginTabBtn) {
+          openLoginModal(loginTabBtn.getAttribute('data-login-tab'));
+          return;
+        }
+
+        const fillBtn = e.target.closest('[data-fill-id]');
+        if (fillBtn) {
+          const idEl = document.getElementById('login-id');
+          const pinEl = document.getElementById('login-pin');
+          if (idEl) idEl.value = fillBtn.getAttribute('data-fill-id');
+          if (pinEl) pinEl.value = '1234';
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          const act = actionBtn.getAttribute('data-action');
+          if (act === 'logout') {
+            saveAuth(null);
+            navigateTo(currentRoute);
+            showToast('Logged out. Switched to Public View.');
+          } else if (act === 'manage-teachers') {
+            openManageTeachersModal();
+          } else if (act === 'add-teacher') {
+            openAddTeacherModal();
+          } else if (act === 'add-student' && isAdmin()) {
+            const nextId = 'RJA2026' + String(state.students.length + 1).padStart(2, '0');
+            openModal('Admit New Student', `
+              <form id="add-student-form">
+                <div class="form-group"><label class="form-label">Student Full Name *</label><input type="text" id="stu-name" class="form-input" required placeholder="e.g. Subham Roy" /></div>
+                <div class="grid-2">
+                  <div class="form-group"><label class="form-label">Class</label><select id="stu-class" class="form-select">${ALL_CLASSES.map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
+                  <div class="form-group"><label class="form-label">Roll No *</label><input type="number" id="stu-roll" class="form-input" required value="${state.students.length + 1}" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label class="form-label">Student ID *</label><input type="text" id="stu-id" class="form-input" required value="${nextId}" /></div>
+                  <div class="form-group"><label class="form-label">Student PIN *</label><input type="text" id="stu-pin" class="form-input" required value="1234" /></div>
+                </div>
+                <div class="form-group"><label class="form-label">Guardian Name *</label><input type="text" id="stu-guardian" class="form-input" required placeholder="Guardian Name" /></div>
+                <div class="grid-2">
+                  <div class="form-group"><label class="form-label">Phone *</label><input type="tel" id="stu-phone" class="form-input" required value="+91 98320 11223" /></div>
+                  <div class="form-group"><label class="form-label">Blood Group</label><select id="stu-blood" class="form-select"><option>O+</option><option>A+</option><option>B+</option><option>AB+</option></select></div>
+                </div>
+                <button type="submit" class="btn btn-green btn-full">Admit Student</button>
+              </form>
+            `);
+          } else if (act === 'add-notice' && canEditAcademics()) {
+            openModal('Post New Notice', `
+              <form id="add-notice-form">
+                <div class="form-group"><label class="form-label">Notice Title *</label><input type="text" id="not-title" class="form-input" required placeholder="Notice heading" /></div>
+                <div class="grid-2">
+                  <div class="form-group"><label class="form-label">Category</label><select id="not-cat" class="form-select"><option>Academic</option><option>Event</option><option>General</option></select></div>
+                  <div class="form-group"><label class="form-label">Priority</label><select id="not-pri" class="form-select"><option>Important</option><option>Urgent</option><option>Normal</option></select></div>
+                </div>
+                <div class="form-group"><label class="form-label">Message *</label><textarea id="not-body" rows="3" class="form-textarea" required></textarea></div>
+                <button type="submit" class="btn btn-navy btn-full">Publish Notice</button>
+              </form>
+            `);
+          } else if (act === 'add-study' && canEditAcademics()) {
+            const clsOpts = getAllowedClasses().length ? getAllowedClasses() : ALL_CLASSES;
+            openModal('Upload Study Note', `
+              <form id="add-study-form">
+                <div class="grid-2">
+                  <div class="form-group"><label class="form-label">Class</label><select id="st-cls" class="form-select">${clsOpts.map(c => `<option>${c}</option>`).join('')}</select></div>
+                  <div class="form-group"><label class="form-label">Subject *</label><input type="text" id="st-sub" class="form-input" required placeholder="e.g. Mathematics" /></div>
+                </div>
+                <div class="form-group"><label class="form-label">Title *</label><input type="text" id="st-title" class="form-input" required placeholder="Chapter notes title" /></div>
+                <div class="form-group"><label class="form-label">Summary *</label><textarea id="st-sum" rows="3" class="form-textarea" required></textarea></div>
+                <button type="submit" class="btn btn-navy btn-full">Publish Note</button>
+              </form>
+            `);
+          } else if (act === 'save-attendance') {
+            saveState();
+            showToast('Attendance saved & synced to student portals!');
+          } else if (act === 'print-marksheet') {
+            window.print();
+          } else if (act === 'add-gallery' && isAdmin()) {
+            openGalleryEditorModal(null);
+          }
+          return;
+        }
+
+        const viewGal = e.target.closest('[data-view-gallery]');
+        if (viewGal) {
+          openGalleryLightbox(viewGal.getAttribute('data-view-gallery'));
+          return;
+        }
+
+        const editGal = e.target.closest('[data-edit-gallery]');
+        if (editGal && isAdmin()) {
+          openGalleryEditorModal(editGal.getAttribute('data-edit-gallery'));
+          return;
+        }
+
+        const delGal = e.target.closest('[data-del-gallery]');
+        if (delGal && isAdmin()) {
+          const gid = Number(delGal.getAttribute('data-del-gallery'));
+          state.gallery = state.gallery.filter(g => g.id !== gid);
+          saveState();
+          closeModal();
+          renderView();
+          showToast('Gallery photo deleted.');
+          return;
+        }
+
+        const presetBtn = e.target.closest('[data-preset-bg]');
+        if (presetBtn) {
+          gallerySelectedBg = presetBtn.getAttribute('data-preset-bg');
+          gallerySelectedIcon = presetBtn.getAttribute('data-preset-icon') || 'campus';
+          galleryDraftImage = '';
+          const urlInp = document.getElementById('gal-url-input');
+          const fileInp = document.getElementById('gal-file-input');
+          if (urlInp) urlInp.value = '';
+          if (fileInp) fileInp.value = '';
+          document.querySelectorAll('.preset-swatch').forEach(el => el.classList.remove('selected'));
+          presetBtn.classList.add('selected');
+          const prev = document.getElementById('gal-preview-box');
+          if (prev) {
+            prev.style.background = gallerySelectedBg;
+            const img = prev.querySelector('img');
+            if (img) img.remove();
+          }
+          return;
+        }
+
+        const editTch = e.target.closest('[data-edit-teacher]');
+        if (editTch) {
+          openEditTeacherModal(editTch.getAttribute('data-edit-teacher'));
+          return;
+        }
+
+        const delTch = e.target.closest('[data-del-teacher]');
+        if (delTch && isAdmin()) {
+          const tid = delTch.getAttribute('data-del-teacher');
+          state.teachers = state.teachers.filter(t => t.id !== tid);
+          saveState();
+          renderView();
+          showToast(`Teacher ${tid} removed.`);
+          return;
+        }
+
+        const editStu = e.target.closest('[data-edit-student]');
+        if (editStu && isAdmin()) {
+          openEditStudentModal(editStu.getAttribute('data-edit-student'));
+          return;
+        }
+
+        const delStu = e.target.closest('[data-del-student]');
+        if (delStu && isAdmin()) {
+          const sid = delStu.getAttribute('data-del-student');
+          state.students = state.students.filter(s => s.id !== sid);
+          saveState();
+          renderView();
+          showToast('Student removed.');
+          return;
+        }
+
+        const delNot = e.target.closest('[data-del-notice]');
+        if (delNot && canEditAcademics()) {
+          const nid = Number(delNot.getAttribute('data-del-notice'));
+          state.notices = state.notices.filter(n => n.id !== nid);
+          saveState();
+          renderView();
+          showToast('Notice deleted.');
+          return;
+        }
+
+        const attBtn = e.target.closest('[data-att-stu]');
+        if (attBtn && canEditAcademics()) {
+          const sid = attBtn.getAttribute('data-att-stu');
+          const val = attBtn.getAttribute('data-att-val');
+          const sheet = ensureAttendanceSheet(filters.attendanceClass);
+          sheet[sid] = val;
+          saveState();
+          renderView();
+          return;
+        }
+
+        const editMarks = e.target.closest('[data-edit-marks]');
+        if (editMarks) {
+          openEditMarksModal(editMarks.getAttribute('data-edit-marks'));
+          return;
+        }
+
+        const collectFee = e.target.closest('[data-collect-fee]');
+        if (collectFee && isAdmin()) {
+          const fid = collectFee.getAttribute('data-collect-fee');
+          const fee = state.fees.find(f => f.id === fid);
+          if (fee) {
+            fee.status = 'Paid';
+            fee.date = '07 Dec 2026';
+            saveState();
+            renderView();
+            showToast(`Fee collected & receipt issued for ${fid}!`);
+          }
+          return;
+        }
+
+        const viewRec = e.target.closest('[data-view-receipt]');
+        if (viewRec) {
+          const fid = viewRec.getAttribute('data-view-receipt');
+          const fee = state.fees.find(f => f.id === fid);
+          if (fee) {
+            const stu = state.students.find(s => s.id === fee.studentId) || { name: fee.studentId, class: '' };
+            openModal('Official Fee Receipt', `
+              <div class="card-white" style="padding:0;overflow:hidden;">
+                <div style="background:#103766;color:#fff;padding:14px;text-align:center;">
+                  <strong style="font-size:14px;">RAMPURHAT J. N. ACADEMY</strong>
+                  <div style="font-size:10px;color:#FACC15;">Knowledge is Power • ESTD. 2021</div>
+                </div>
+                <div style="padding:14px;font-size:12.5px;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F3F4F6;"><span>Receipt No</span><strong>${fee.id}</strong></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F3F4F6;"><span>Student</span><strong>${escapeHtml(stu.name)} (${fee.studentId})</strong></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F3F4F6;"><span>Term</span><strong>${escapeHtml(fee.term)}</strong></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F3F4F6;"><span>Date</span><strong>${escapeHtml(fee.date)}</strong></div>
+                  <div style="display:flex;justify-content:space-between;padding:10px;background:#ECFDF5;border-radius:10px;margin-top:8px;">
+                    <strong style="color:#065F46;">Paid Amount</strong>
+                    <strong style="color:#15803D;font-size:15px;">₹${fee.amount.toLocaleString('en-IN')}</strong>
+                  </div>
+                </div>
+              </div>
+            `);
+          }
+          return;
+        }
+
+        const notCat = e.target.closest('[data-notice-cat]');
+        if (notCat) { filters.noticeCat = notCat.getAttribute('data-notice-cat'); renderView(); return; }
+
+        const stuCls = e.target.closest('[data-stu-class]');
+        if (stuCls) { filters.studentClass = stuCls.getAttribute('data-stu-class'); renderView(); return; }
+
+        const stdCls = e.target.closest('[data-study-class]');
+        if (stdCls) { filters.studyClass = stdCls.getAttribute('data-study-class'); renderView(); return; }
+
+        const feeFlt = e.target.closest('[data-fee-filter]');
+        if (feeFlt) { filters.feeFilter = feeFlt.getAttribute('data-fee-filter'); renderView(); return; }
+
+        const galCat = e.target.closest('[data-gallery-cat]');
+        if (galCat) { filters.galleryCat = galCat.getAttribute('data-gallery-cat'); renderView(); return; }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 'att-class-select') {
+          filters.attendanceClass = e.target.value;
+          renderView();
+        } else if (e.target.id === 'att-date-input') {
+          filters.attendanceDate = e.target.value;
+          renderView();
+        } else if (e.target.id === 'res-class-select') {
+          filters.resultClass = e.target.value;
+          const first = state.students.find(s => s.class === filters.resultClass);
+          if (first) filters.resultStudentId = first.id;
+          renderView();
+        } else if (e.target.id === 'res-student-select') {
+          filters.resultStudentId = e.target.value;
+          renderView();
+        } else if (e.target.id === 'gal-file-input') {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const imgObj = new Image();
+            imgObj.onload = function () {
+              const canvas = document.createElement('canvas');
+              const maxW = 640;
+              const scale = imgObj.width > maxW ? maxW / imgObj.width : 1;
+              canvas.width = Math.round(imgObj.width * scale);
+              canvas.height = Math.round(imgObj.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+              galleryDraftImage = canvas.toDataURL('image/jpeg', 0.72);
+              const prev = document.getElementById('gal-preview-box');
+              if (prev) {
+                let imgTag = prev.querySelector('img');
+                if (!imgTag) {
+                  imgTag = document.createElement('img');
+                  prev.prepend(imgTag);
+                }
+                imgTag.src = galleryDraftImage;
+              }
+            };
+            imgObj.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target.id === 'student-search-input') {
+          filters.studentQuery = e.target.value;
+          renderView();
+        } else if (e.target.id === 'gal-url-input') {
+          galleryDraftImage = e.target.value.trim();
+          const prev = document.getElementById('gal-preview-box');
+          if (prev) {
+            let imgTag = prev.querySelector('img');
+            if (galleryDraftImage) {
+              if (!imgTag) {
+                imgTag = document.createElement('img');
+                prev.prepend(imgTag);
+              }
+              imgTag.src = galleryDraftImage;
+            } else if (imgTag) {
+              imgTag.remove();
+            }
+          }
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        if (e.target.id === 'portal-login-form') {
+          e.preventDefault();
+          const rawId = document.getElementById('login-id').value.trim();
+          const rawPin = document.getElementById('login-pin').value.trim();
+
+          if (loginTab === 'student') {
+            const stu = state.students.find(s => s.id.toLowerCase() === rawId.toLowerCase());
+            if (!stu || (stu.pin || '1234') !== rawPin) {
+              showToast('Invalid Student ID or PIN!', true);
+              return;
+            }
+            saveAuth({ id: stu.id, role: 'student', name: stu.name });
+            filters.resultStudentId = stu.id;
+            closeModal();
+            navigateTo(currentRoute);
+            showToast(`Welcome, ${stu.name}!`);
+          } else if (loginTab === 'teacher') {
+            const tch = state.teachers.find(t => t.id.toLowerCase() === rawId.toLowerCase());
+            if (!tch || (tch.pin || '1234') !== rawPin) {
+              showToast('Invalid Teacher ID or PIN!', true);
+              return;
+            }
+            saveAuth({ id: tch.id, role: 'teacher', name: tch.name });
+            if (tch.assignedClasses.length) {
+              filters.attendanceClass = tch.assignedClasses[0];
+              filters.resultClass = tch.assignedClasses[0];
+            }
+            closeModal();
+            navigateTo(currentRoute);
+            showToast(`Welcome, ${tch.name}!`);
+          } else {
+            if (rawId.toLowerCase() !== 'admin' || rawPin !== '1234') {
+              showToast('Invalid Admin credentials!', true);
+              return;
+            }
+            saveAuth({ id: 'admin', role: 'admin', name: 'Principal (Admin)' });
+            closeModal();
+            navigateTo(currentRoute);
+            showToast('Signed in as Principal (Admin)');
+          }
+        } else if (e.target.id === 'add-teacher-form' && isAdmin()) {
+          e.preventDefault();
+          const id = document.getElementById('tch-id').value.trim().toUpperCase();
+          const pin = document.getElementById('tch-pin').value.trim() || '1234';
+          const name = document.getElementById('tch-name').value.trim();
+          const subject = document.getElementById('tch-subject').value.trim();
+          const assignedClasses = Array.from(document.querySelectorAll('input[name="tch-cls"]:checked')).map(cb => cb.value);
+
+          if (state.teachers.some(t => t.id.toLowerCase() === id.toLowerCase())) {
+            showToast(`Teacher ID ${id} already exists!`, true);
+            return;
+          }
+          state.teachers.push({ id, name, subject, assignedClasses, pin });
+          saveState();
+          closeModal();
+          renderView();
+          showToast(`Teacher ${name} (${id}) added!`);
+        } else if (e.target.id === 'edit-teacher-form' && isAdmin()) {
+          e.preventDefault();
+          const tid = e.target.getAttribute('data-tid');
+          const t = state.teachers.find(x => x.id === tid);
+          if (t) {
+            t.name = document.getElementById('edit-tch-name').value.trim();
+            t.subject = document.getElementById('edit-tch-sub').value.trim();
+            t.pin = document.getElementById('edit-tch-pin').value.trim() || '1234';
+            t.assignedClasses = Array.from(document.querySelectorAll('input[name="edit-tch-cls"]:checked')).map(cb => cb.value);
+            saveState();
+            closeModal();
+            renderView();
+            showToast(`Updated assigned classes for ${t.name}!`);
+          }
+        } else if (e.target.id === 'add-student-form' && isAdmin()) {
+          e.preventDefault();
+          const name = document.getElementById('stu-name').value.trim();
+          const cls = document.getElementById('stu-class').value;
+          const roll = parseInt(document.getElementById('stu-roll').value, 10) || 1;
+          const id = document.getElementById('stu-id').value.trim().toUpperCase();
+          const pin = document.getElementById('stu-pin').value.trim() || '1234';
+          const guardian = document.getElementById('stu-guardian').value.trim();
+          const phone = document.getElementById('stu-phone').value.trim();
+          const blood = document.getElementById('stu-blood').value;
+
+          state.students.unshift({ id, pin, name, class: cls, roll, guardian, phone, blood });
+          state.results.push({ studentId: id, term: 'Half-Yearly Examination 2026', marks: { Bengali: 80, English: 82, Mathematics: 85, Science: 84, History: 80 } });
+          state.fees.unshift({ id: `FEE-2026-${state.fees.length + 10}`, studentId: id, term: 'Q3 Tuition & Lab Fee', amount: 2000, status: 'Pending', date: '-' });
+          saveState();
+          closeModal();
+          renderView();
+          showToast(`${name} (${id}) admitted!`);
+        } else if (e.target.id === 'edit-student-form' && isAdmin()) {
+          e.preventDefault();
+          const sid = e.target.getAttribute('data-sid');
+          const s = state.students.find(x => x.id === sid);
+          if (s) {
+            s.name = document.getElementById('ed-stu-name').value.trim();
+            s.class = document.getElementById('ed-stu-class').value;
+            s.roll = parseInt(document.getElementById('ed-stu-roll').value, 10) || s.roll;
+            s.pin = document.getElementById('ed-stu-pin').value.trim() || '1234';
+            s.blood = document.getElementById('ed-stu-blood').value.trim() || 'O+';
+            s.guardian = document.getElementById('ed-stu-guardian').value.trim();
+            s.phone = document.getElementById('ed-stu-phone').value.trim();
+            saveState();
+            closeModal();
+            renderView();
+            showToast(`Updated profile for ${s.name}!`);
+          }
+        } else if (e.target.id === 'add-notice-form' && canEditAcademics()) {
+          e.preventDefault();
+          state.notices.unshift({
+            id: Date.now(),
+            title: document.getElementById('not-title').value.trim(),
+            category: document.getElementById('not-cat').value,
+            priority: document.getElementById('not-pri').value,
+            date: '07 Dec 2026',
+            body: document.getElementById('not-body').value.trim()
+          });
+          saveState();
+          closeModal();
+          renderView();
+          showToast('Notice published!');
+        } else if (e.target.id === 'add-study-form' && canEditAcademics()) {
+          e.preventDefault();
+          state.studyMaterials.unshift({
+            id: Date.now(),
+            class: document.getElementById('st-cls').value,
+            subject: document.getElementById('st-sub').value.trim(),
+            title: document.getElementById('st-title').value.trim(),
+            type: 'PDF Note',
+            updated: '07 Dec 2026',
+            summary: document.getElementById('st-sum').value.trim()
+          });
+          saveState();
+          closeModal();
+          renderView();
+          showToast('Study material uploaded!');
+        } else if (e.target.id === 'marks-entry-form' && canEditAcademics()) {
+          e.preventDefault();
+          const sid = e.target.getAttribute('data-stu-id');
+          const rec = state.results.find(r => r.studentId === sid);
+          if (rec) {
+            const fd = new FormData(e.target);
+            for (const [sub, val] of fd.entries()) {
+              rec.marks[sub] = Math.min(100, Math.max(0, Number(val)));
+            }
+            saveState();
+            closeModal();
+            renderView();
+            showToast('Exam marks saved & published to student marksheet!');
+          }
+        } else if (e.target.id === 'contact-inquiry-form') {
+          e.preventDefault();
+          state.inquiries.unshift({
+            id: Date.now(),
+            name: document.getElementById('inq-name').value.trim(),
+            phone: document.getElementById('inq-phone').value.trim(),
+            topic: document.getElementById('inq-topic').value,
+            msg: document.getElementById('inq-msg').value.trim(),
+            date: '07 Dec 2026'
+          });
+          saveState();
+          e.target.reset();
+          if (isAdmin()) renderView();
+          showToast('Inquiry submitted to school office!');
+        } else if (e.target.id === 'gallery-editor-form' && isAdmin()) {
+          e.preventDefault();
+          const editIdRaw = e.target.getAttribute('data-edit-id');
+          const title = document.getElementById('gal-title').value.trim();
+          const category = document.getElementById('gal-cat').value;
+          const date = document.getElementById('gal-date').value.trim();
+          const caption = document.getElementById('gal-caption').value.trim();
+          const urlVal = document.getElementById('gal-url-input').value.trim();
+          const finalImage = urlVal || galleryDraftImage || '';
+
+          if (editIdRaw) {
+            const target = state.gallery.find(g => g.id === Number(editIdRaw));
+            if (target) {
+              target.title = title;
+              target.category = category;
+              target.date = date;
+              target.caption = caption;
+              target.imageUrl = finalImage;
+              target.bg = gallerySelectedBg;
+              target.presetIcon = gallerySelectedIcon;
+            }
+            showToast('Gallery photo updated!');
+          } else {
+            state.gallery.unshift({
+              id: Date.now(),
+              title,
+              category,
+              date,
+              caption,
+              imageUrl: finalImage,
+              bg: gallerySelectedBg,
+              presetIcon: gallerySelectedIcon
+            });
+            showToast('New photo added to Campus Gallery!');
+          }
+          saveState();
+          closeModal();
+          renderView();
+        }
+      });
+
+      document.getElementById('btn-main-profile').addEventListener('click', () => navigateTo('dashboard'));
+      document.getElementById('btn-top-login').addEventListener('click', () => openLoginModal());
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-close-toast').addEventListener('click', () => {
+        document.getElementById('toast-box').classList.add('hidden');
+      });
+      document.getElementById('modal-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-overlay') closeModal();
+      });
+
+      // Boot immediately
+      navigateTo('dashboard');
+    })();
+  </script>
+</body>
+</html>
